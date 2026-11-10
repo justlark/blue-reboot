@@ -8,8 +8,6 @@ Silverblue](https://fedoraproject.org/atomic-desktops/silverblue/).
 Blue Reboot makes the following changes to the upstream image:
 
 - Replace the Fedora Flatpak remote with the Flathub remote.
-- Make Flatpak the default package source over RPM in GNOME Software.
-- Replace the Firefox RPM package with the Flatpak.
 - Provide a different set of default Flatpak apps.
   - Loupe (Image Viewer)
   - Papers (Document Viewer)
@@ -29,35 +27,8 @@ You can download the installation `.iso` here:
 
 [blue-reboot.iso](https://bootc-images.lark.gay/blue-reboot.iso)
 
-## Rebase
-
-These are instructions for rebasing an existing Fedora Atomic installation to
-the latest build.
-
-First rebase to the unsigned image, to get the proper signing keys and policies
-installed:
-
-```bash
-rpm-ostree rebase ostree-unverified-registry:ghcr.io/justlark/blue-reboot:latest
-```
-
-Reboot to complete the rebase:
-
-```bash
-systemctl reboot
-```
-
-Then rebase to the signed image, like so:
-
-```bash
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/justlark/blue-reboot:latest
-```
-
-Reboot again to complete the installation
-
-```bash
-systemctl reboot
-```
+**Once installed, this image rebases your system back onto the upstream Fedora
+Silverblue image.**
 
 ## Build
 
